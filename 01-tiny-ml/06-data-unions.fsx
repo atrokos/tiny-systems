@@ -86,9 +86,6 @@ let rec evaluate (ctx:VariableContext) e =
       | _ -> failwith "unsupported"
 
   | Match(e, v, e1, e2) ->
-      // TODO: Implement pattern matching. Note you need to
-      // assign the right value to the variable of name 'v'!
-      // 'match e with v -> e1 | v -> e2'
       match e with
       | Case(true, ec) ->
         let nctx = Map.add v (evaluate ctx ec) ctx

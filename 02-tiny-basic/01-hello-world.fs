@@ -62,8 +62,6 @@ let rec runCommand state (line, cmd) =
       | None -> failwith "GOTO: Unknown line"
 
 and runNextLine state line = 
-  // TODO: Find a program line with the number greater than 'line' and evalaute
-  // it using 'runCommand' (if found) or just return 'state' (if not found).
   match List.tryFind (fun x -> fst x > line) state.Program with
   | Some l -> runCommand state l
   | None -> state

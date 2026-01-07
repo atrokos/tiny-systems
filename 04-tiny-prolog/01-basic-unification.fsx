@@ -46,11 +46,6 @@ and unify t1 t2 : option<list<string * Term>> =
   | Variable(x), term ->
       Some [x, term]
   | _ -> None
-      // TODO: Add all the necessary cases here!
-      // * For matching atoms, return empty substitution
-      // * For matching predicates, return the result of 'unifyLists'
-      // * For variable and any term, return a new substitution
-      // * For anything else, return None (failed to unify)
 
 // ----------------------------------------------------------------------------
 // Basic unification tests 

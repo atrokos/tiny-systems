@@ -121,9 +121,6 @@ let rec runCommand state (line, cmd) =
       runNextLine state line
     | _ -> failwith "Poke expects int, int, string"
 
-  // TODO: Input("X") should read a number from the console using Console.ReadLine
-  // and parse it as a number using Int32.TryParse (retry if the input is wrong)
-  // Stop terminates the execution (you can just return the 'state'.)
   | Input var ->
       let mutable num = 0
       while not (Int32.TryParse(Console.ReadLine(), &num)) do

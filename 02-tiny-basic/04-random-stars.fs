@@ -66,11 +66,6 @@ let binaryRelOp f args =
   | _ -> failwith "expected two numerical arguments"
 
 let rec evalExpression state expr = 
-  // TODO: Add support for 'RND(N)' which returns a random number in range 0..N-1
-  // and for binary operators ||, <, > (and the ones you have already, i.e., - and =).
-  // To add < and >, you can use the 'binaryRelOp' helper above. You can similarly
-  // add helpers for numerical operators and binary Boolean operators to make
-  // your code a bit nicer.
   match expr with
   | Const x -> x
   | Variable v -> match Map.tryFind v state.Context with

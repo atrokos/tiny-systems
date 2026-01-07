@@ -90,8 +90,6 @@ let rec formatTerm term =
   | Atom s -> s
   | Variable v -> v
   | Predicate(p, items) ->
-      // TODO: format all arguments recursively using 'formatTerm'
-      // You can then concatenate the arguments using 'String.concat'
       p + "(" + (List.map formatTerm items |> String.concat ", ") + ")"
 
 // ----------------------------------------------------------------------------
@@ -131,10 +129,6 @@ let query (program:list<Clause>) (query:Term)
       | Some subst -> Some (freshClause, subst)
       | None -> None)
 
-
-  // TODO: When printing the computed substitution 'subst', print
-  // the terms nicely using 'formatTerm'. You can use 'for' loop like:
-  // 'for var, term in subst do printfn ...'
 let rec solve program subst goals = 
   match goals with 
   | g::goals ->

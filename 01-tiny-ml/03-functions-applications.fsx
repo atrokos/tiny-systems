@@ -37,11 +37,7 @@ let rec evaluate (ctx:VariableContext) e =
   | Binary(op, e1, e2) ->
       let v1 = evaluate ctx e1
       let v2 = evaluate ctx e2
-      match v1, v2 with 
-      // TODO: We added 'ValClosure' to 'Value', so this can now fail to 
-      // match (if you call binary operator with functions as arguments).
-      // Add a catch-all ('_') case and throw an exception using 'failwith'
-      // Also do the same for 'Unary' an 'If'!
+      match v1, v2 with
       | ValNum n1, ValNum n2 -> 
           match op with 
           | "+" -> ValNum(n1 + n2)

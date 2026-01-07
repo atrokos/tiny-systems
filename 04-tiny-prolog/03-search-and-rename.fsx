@@ -76,10 +76,7 @@ let nextNumber =
   let mutable n = 0
   fun () -> n <- n + 1; n
 
-let rec freeVariables term = 
-  // TODO: Return a list of all variables that appear in 'term'
-  // (this may contain duplicates, we will eliminate them below)
-  // HINT: Use List.collect: ('a -> list<'b>) -> list<'a> -> list<'b>
+let rec freeVariables term =
   match term with
   | Predicate(name, terms) -> List.collect freeVariables terms
   | Variable x -> [x]
@@ -87,17 +84,6 @@ let rec freeVariables term =
 
 
 let withFreshVariables (clause:Clause) : Clause =
-  // TODO: Get a list of distinct variables in the clause (using 
-  // 'freeVariables' and 'List.distinct'), generate a substitution 
-  // that append a number 'n' obtained by 'nextNumber()' to the end
-  // of all the variable names, and apply the substitutions to the 
-  // head and body of the clause.
-  //
-  // For example, 'grandparent(X,Y) :- parent(X,Z), parent(Z,Y)' may
-  // become 'grandparent(X3,Y3) :- parent(X3,Z3), parent(Z3,Y3)'
-  //
-  // This may not be correct if the user-provided names of variables
-  // had numbers in them in a certain format, but that's OK for now! 
   let headVars = freeVariables clause.Head
   let bodyVars = List.collect freeVariables clause.Body
   let distinct = List.distinct (headVars @ bodyVars)
@@ -115,16 +101,6 @@ let withFreshVariables (clause:Clause) : Clause =
 
 let query (program:list<Clause>) (query:Term) 
     : list<Clause * list<string * Term>> =
-  // TODO: Return all clauses from 'program' whose 'Head' can be
-  // unified with the specified 'query' and return the resulting
-  // substitutions. Before unifying, rename variables in the program
-  // rule using 'withFreshVariables'. You can do this using 'List.choose' 
-  // or by using list comprehension.
-  // 
-  // The return type of this is a list of tuples consisting of the matching
-  // clause and a substitution (list<string * Term>). Calling 'unify'
-  // gives you 'option<list<string * Term>>', so you need to pattern match
-  // on this and if it is 'Some(subst)' return 'Some(clause, subst)'.
   program
   |> List.choose (fun clause ->
       let freshClause = withFreshVariables clause

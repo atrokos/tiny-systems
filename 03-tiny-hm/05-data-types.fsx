@@ -27,8 +27,7 @@ type Type =
 // Constraint solving
 // ----------------------------------------------------------------------------
 
-let rec occursCheck vcheck ty = 
-  // TODO: Add case for 'TyTuple' (same as 'TyFunction')
+let rec occursCheck vcheck ty =
   match ty with
   | TyVariable name -> if vcheck = name then true else false
   | TyList ty -> occursCheck vcheck ty
@@ -37,7 +36,6 @@ let rec occursCheck vcheck ty =
   | _ -> false
 
 let rec substType (subst:Map<_, _>) t1 = 
-  // TODO: Add case for 'TyTuple' (same as 'TyFunction')
   match t1 with
   | TyVariable name ->
     match Map.tryFind name subst with
@@ -59,7 +57,6 @@ let substConstrs subst cs =
   List.map2 (fun l r -> substType subst l, substType subst r)
  
 let rec solve constraints =
-  // TODO: Add case for 'TyTuple' (same as 'TyFunction')
   match constraints with 
   | [] -> []
   | (TyNumber, TyNumber)::cs -> solve cs

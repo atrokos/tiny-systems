@@ -12,15 +12,12 @@ type Type =
   | TyList of Type
 
 let rec occursCheck vcheck ty =
-  // TODO: Return true of type 'ty' contains variable 'vcheck'
   match ty with
   | TyVariable name -> if vcheck = name then true else false
   | TyList ty -> occursCheck vcheck ty
   | _ -> false
 
 let rec substType (subst:Map<string, Type>) ty = 
-  // TODO: Apply all the specified substitutions to the type 'ty'
-  // (that is, replace all occurrences of 'v' in 'ty' with 'subst.[v]')
   match ty with
   | TyVariable name ->
     match Map.tryFind name subst with
@@ -30,7 +27,6 @@ let rec substType (subst:Map<string, Type>) ty =
   | x -> x
 
 let substConstrs (subst:Map<string, Type>) (cs:list<Type * Type>) = 
-  // TODO: Apply substitution 'subst' to all types in constraints 'cs'
   List.unzip cs ||>
   List.map2 (fun l r -> substType subst l, substType subst r)
 

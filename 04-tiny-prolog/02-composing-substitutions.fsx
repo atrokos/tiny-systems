@@ -21,11 +21,7 @@ let rule p b = { Head = p; Body = b }
 // Substitutions and unification of terms
 // ----------------------------------------------------------------------------
 
-let rec substitute (subst:Map<string, Term>) term = 
-  // TODO: Replace variables in 'term' for which there is a
-  // replacement specified by 'subst.[var]' with the replacement.
-  // You can assume the terms in 'subst' do not contain
-  // any of the variables that we want to replace.
+let rec substitute (subst:Map<string, Term>) term =
   match term with
   | Atom x -> term
   | Variable x ->
@@ -35,30 +31,15 @@ let rec substitute (subst:Map<string, Term>) term =
       Predicate(name, substituted)
 
 
-let substituteSubst (newSubst:Map<string, Term>) (subst:list<string * Term>) = 
-  // TODO: Apply the substitution 'newSubst' to all the terms 
-  // in the existing substitution 'subst'. (We represent one 
-  // as a map and the other as a list of pairs, which is a bit 
-  // inelegant, but it makes calling this function easier later.)
+let substituteSubst (newSubst:Map<string, Term>) (subst:list<string * Term>) =
   List.map (fun (n, t) -> n, substitute newSubst t) subst
 
 
-let substituteTerms (subst:Map<string, Term>) (terms:list<Term>) = 
-  // TODO: Apply substitution 'subst' to all the terms in 'terms'
+let substituteTerms (subst:Map<string, Term>) (terms:list<Term>) =
   List.map (substitute subst) terms
 
 
 let rec unifyLists l1 l2 : option<list<string * Term>> =
-  // TODO: Modify the implementation to use 'substituteTerms' and 'substituteSubst'.
-  //
-  // Let's say that your code calls 'unify h1 h2' to get a substitution 's1'
-  // and then it calls 'unifyLists t1 t2' to get a substitution 's2' and then
-  // it returns a concatentated list 's1 @ s2'. Modify the code so that:
-  //
-  // (1) The substitution 's1' is aplied to 't1' and 't2' before calling 'unifyLists'
-  // (2) The substitution 's2' is applied to all terms in substitution 's1' before returning
-  //
-  // You can look at your ML type inference code. The structure is very similar!  
   match l1, l2 with 
   | [], [] -> Some []
   | h1::t1, h2::t2 ->

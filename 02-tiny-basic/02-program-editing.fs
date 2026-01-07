@@ -29,10 +29,6 @@ let getLine state line =
   List.tryFind (fun x -> fst x = line) state.Program
 
 let addLine state (line, cmd) = 
-  // TODO: Add a given line to the program state. This should overwrite 
-  // a previous line (if there is one with the same number) and also ensure
-  // that state.Program is sorted by the line number.
-  // HINT: Use List.filter and List.sortBy. Use F# Interactive to test them!
   let newProgram = 
     state.Program |>
     List.filter (fun x -> fst x <> line) |>

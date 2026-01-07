@@ -57,14 +57,7 @@ let addLine state (line, cmd) =
 // Evaluator
 // ----------------------------------------------------------------------------
 
-let rec evalExpression state expr = 
-  // TODO: Add support for 'Function' and 'Variable'. For now, handle just the two
-  // functions we need, i.e. "-" (takes two numbers & returns a number) and "="
-  // (takes two values and returns Boolean). Note that you can test if two
-  // F# values are the same using '='. It works on values of type 'Value' too.
-  //
-  // HINT: You will need to pass the program state to 'evalExpression' 
-  // in order to be able to handle variables!
+let rec evalExpression state expr =
   match expr with
   | Const x -> x
   | Variable v -> match Map.tryFind v state.Context with

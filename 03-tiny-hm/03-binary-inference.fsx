@@ -22,15 +22,12 @@ type Type =
 // ----------------------------------------------------------------------------
 
 let rec occursCheck vcheck ty =
-  // TODO: Return true of type 'ty' contains variable 'vcheck'
   match ty with
   | TyVariable name -> if vcheck = name then true else false
   | TyList ty -> occursCheck vcheck ty
   | _ -> false
 
 let rec substType (subst:Map<string, Type>) ty = 
-  // TODO: Apply all the specified substitutions to the type 'ty'
-  // (that is, replace all occurrences of 'v' in 'ty' with 'subst.[v]')
   match ty with
   | TyVariable name ->
     match Map.tryFind name subst with
@@ -40,7 +37,6 @@ let rec substType (subst:Map<string, Type>) ty =
   | x -> x
 
 let substConstrs (subst:Map<string, Type>) (cs:list<Type * Type>) = 
-  // TODO: Apply substitution 'subst' to all types in constraints 'cs'
   List.unzip cs ||>
   List.map2 (fun l r -> substType subst l, substType subst r)
 
@@ -84,7 +80,6 @@ let rec generate (ctx:TypingContext) e =
       TyNumber, s1 @ s2 @ [ t1, TyNumber; t2, TyNumber ]
 
   | Binary("=", e1, e2) ->
-      // TODO: Similar to the case for '+' but returns 'TyBool'
       let t1, s1 = generate ctx e1
       let t2, s2 = generate ctx e2
       TyBool, s1 @ s2 @ [ t1, TyNumber; t2, TyNumber ]
@@ -93,13 +88,9 @@ let rec generate (ctx:TypingContext) e =
       failwithf "Binary operator '%s' not supported." op
 
   | Variable v -> 
-      // TODO: Just get the type of the variable from 'ctx' here.
       Map.find v ctx, []
 
   | If(econd, etrue, efalse) ->
-      // TODO: Call generate recursively on all three sub-expressions,
-      // collect all constraints and add a constraint that (i) the type
-      // of 'econd' is 'TyBool' and (ii) types of 'etrue' and 'efalse' match.
       let tcond, scond = generate ctx econd
       let ttrue, strue = generate ctx etrue
       let tfalse, sfalse = generate ctx efalse

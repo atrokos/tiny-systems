@@ -25,7 +25,6 @@ type Type =
 // ----------------------------------------------------------------------------
 
 let rec occursCheck vcheck ty = 
-  // TODO: Add case for 'TyFunction' (need to check both nested types)
   match ty with
   | TyVariable name -> if vcheck = name then true else false
   | TyList ty -> occursCheck vcheck ty
@@ -33,7 +32,6 @@ let rec occursCheck vcheck ty =
   | _ -> false
 
 let rec substType (subst:Map<_, _>) t1 = 
-  // TODO: Add case for 'TyFunction' (need to substitute in both nested types)
   match t1 with
   | TyVariable name ->
     match Map.tryFind name subst with
@@ -51,8 +49,6 @@ let substConstrs subst cs =
   List.map2 (fun l r -> substType subst l, substType subst r)
  
 let rec solve constraints =
-  // TODO: Add case matching TyFunction(ta1, tb1) and TyFunction(ta2, tb2)
-  // This generates two new constraints, equating the argument/return types.
   match constraints with 
   | [] -> []
   | (TyNumber, TyNumber)::cs -> solve cs
@@ -120,8 +116,6 @@ let rec generate (ctx:TypingContext) e =
       ttrue, scond @ strue @ sfalse @ [ tcond, TyBool; ttrue, tfalse ]
 
   | Let(v, e1, e2) ->
-      // TODO: Generate type & constraints for 'e1' first and then
-      // add the generated type to the typing context for 't2'.
       let t1, c1 = generate ctx e1
       let new_ctx = Map.add v t1 ctx
       let t2, c2 = generate new_ctx e2
@@ -130,18 +124,12 @@ let rec generate (ctx:TypingContext) e =
   
   | Lambda(v, e) ->
       let targ = newTyVariable()
-      // TODO: We do not know what the type of the variable 'v' is, so we 
-      // generate a new type variable and add that to the 'ctx'. The
-      // resulting type will be 'TyFunction' with 'targ' as argument type.
       let new_ctx = Map.add v targ ctx
       let t1, c1 = generate new_ctx e
 
       TyFunction(targ, t1), c1
 
   | Application(e1, e2) -> 
-      // TODO: Tricky case! We cannot inspect the generated type of 'e1'
-      // to see what the argument/return type of the function is. Instead,
-      // we have to generate a new type variable and add a constraint.
       let newVar = newTyVariable()
       let t1, c1 = generate ctx e1
       let t2, c2 = generate ctx e2
